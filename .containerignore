@@ -1,0 +1,7 @@
+# Ignore everything, then allow only what the app needs (tasks files are mounted at run time, not built in).
+*
+!requirements.txt
+!server.py
+!quest.py
+!static
+**/.DS_Store

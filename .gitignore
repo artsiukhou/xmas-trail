@@ -1,0 +1,6 @@
+# where deploy/deploy.sh deploys to
+deploy.local.env
+.venv/
+__pycache__/
+.DS_Store
+.claude/settings.local.json

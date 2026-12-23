@@ -1,0 +1,23 @@
+# systemd user service: runs the container at boot and restarts it if it crashes.
+# Installed on the Pi by deploy.sh. %h is the Pi user's home directory.
+[Unit]
+Description=Xmas Trail quest
+StartLimitIntervalSec=0
+
+[Service]
+# No root on the Pi, and a read-only container with no special privileges.
+# The tasks folder is mounted read-only; the app picks up a new tasks.json without a restart.
+ExecStart=/usr/bin/podman run --name xmas-trail --replace --rm --pull=never \
+  --log-driver=passthrough \
+  --read-only --cap-drop=all --security-opt=no-new-privileges \
+  --publish 8025:8025 \
+  --volume %h/xmas-trail:/app/config:ro \
+  localhost/xmas-trail
+ExecStop=/usr/bin/podman stop --ignore --time 1 xmas-trail
+# 137 = killed by "podman stop"; that's a normal stop.
+SuccessExitStatus=137
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

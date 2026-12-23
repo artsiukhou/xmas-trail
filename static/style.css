@@ -1,0 +1,255 @@
+:root {
+  --night: #0b1d33;
+  --night-2: #16365a;
+  --paper: #fffaf0;
+  --ink: #23211f;
+  --red: #c8102e;
+  --red-dark: #9c0c23;
+  --green: #1f6f4a;
+  --gold: #e8b931;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(ellipse at top, var(--night-2), var(--night) 70%) fixed;
+  color: var(--ink);
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+#snow, #confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#snow { z-index: 0; }
+#confetti { z-index: 50; }
+
+/* ---------- garland ---------- */
+.garland {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 26px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+.garland::before {
+  content: "";
+  position: absolute;
+  top: -14px; left: -5%; right: -5%;
+  height: 26px;
+  border-bottom: 2px solid #2b3a2b;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.garland i {
+  width: 10px; height: 15px;
+  margin-top: 8px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 0 10px 2px var(--c);
+  animation: twinkle 1.6s infinite alternate;
+  animation-delay: var(--d);
+}
+@keyframes twinkle { from { opacity: 1; } to { opacity: .35; box-shadow: none; } }
+
+/* ---------- layout ---------- */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 48px 16px 32px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.loading {
+  margin: auto;
+  font-size: 48px;
+  animation: pulse 1s infinite alternate;
+}
+@keyframes pulse { to { transform: scale(1.15); } }
+
+.hero {
+  text-align: center;
+  color: var(--paper);
+  margin: 12px 0 20px;
+}
+.hero .tree { font-size: 64px; line-height: 1; filter: drop-shadow(0 0 18px rgba(232, 185, 49, .5)); }
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 12px 0 6px;
+}
+.hero p { margin: 0; opacity: .8; }
+
+.card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+  position: relative;
+}
+.card + .card { margin-top: 14px; }
+
+.card h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.text { white-space: pre-line; font-size: 19px; margin: 0 0 14px; }
+.instructions {
+  white-space: pre-line;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background: #f3ead6;
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* ---------- top bar & progress ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--paper);
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+.team { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.step { opacity: .8; white-space: nowrap; }
+
+.baubles {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.baubles span {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .18);
+}
+.baubles span.done { background: var(--gold); box-shadow: 0 0 8px rgba(232, 185, 49, .6); }
+.baubles span.now { background: var(--red); }
+
+/* ---------- forms ---------- */
+form { display: flex; flex-direction: column; gap: 10px; }
+
+input[type="text"] {
+  width: 100%;
+  font: inherit;
+  font-size: 20px;
+  padding: 14px 16px;
+  border: 2px solid #d9cdb4;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  transition: border-color .15s;
+}
+input[type="text"]:focus { border-color: var(--green); }
+input.wrong { border-color: var(--red); animation: shake .35s; }
+/* Answers show in capitals whatever is typed (the server ignores case anyway). */
+input.answer { text-transform: uppercase; letter-spacing: .04em; }
+input.answer::placeholder { text-transform: none; letter-spacing: normal; }
+@keyframes shake {
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled { opacity: .6; cursor: default; }
+.btn-primary { background: var(--red); color: #fff; font-size: 19px; }
+.btn-primary:active { background: var(--red-dark); }
+.btn-ghost {
+  background: transparent;
+  color: var(--green);
+  border: 2px dashed #b9c9bd;
+  width: 100%;
+}
+.btn-link {
+  background: none;
+  color: rgba(255, 255, 255, .55);
+  font-weight: 400;
+  font-size: 14px;
+  padding: 8px;
+  text-decoration: underline;
+}
+
+.feedback { min-height: 1.5em; margin: 0; color: var(--red); font-weight: 600; text-align: center; }
+
+/* ---------- hints ---------- */
+.hints { margin-top: 4px; }
+.hint {
+  background: #e9f3ec;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  white-space: pre-line;
+  animation: appear .3s ease-out;
+}
+.hint b { color: var(--green); }
+@keyframes appear { from { opacity: 0; transform: translateY(-6px); } }
+
+/* ---------- success overlay ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(6, 16, 30, .75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: appear .25s ease-out;
+}
+.overlay .card { max-width: 420px; width: 100%; text-align: center; }
+.overlay .big { font-size: 56px; line-height: 1; margin-bottom: 8px; }
+.overlay p { white-space: pre-line; }
+.overlay button { width: 100%; margin-top: 8px; }
+
+/* ---------- finish ---------- */
+.finish { text-align: center; }
+.finish .big { font-size: 80px; line-height: 1; margin: 6px 0 10px; animation: pulse 1.2s infinite alternate; }
+.finish .stats {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 4px;
+}
+.finish .stats div {
+  background: #f3ead6;
+  border-radius: 12px;
+  padding: 10px 16px;
+  min-width: 110px;
+}
+.finish .stats b { display: block; font-size: 24px; font-family: Georgia, serif; }
+
+footer { margin-top: auto; padding-top: 24px; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
